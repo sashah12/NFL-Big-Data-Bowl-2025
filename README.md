@@ -1,6 +1,8 @@
 # Predicting Run vs Pass, Pre-Snap
 Sahil Shah, _Data Scientist_
 
+*_Note: The images can by clicked on to enlarge if the numbers are difficult to read._
+
 ### Introduction
 The NFL is the best of the best. It's impossible to predict what is going to happen on each play 
 within a game with human understanding and intuition. Each team is different, each coach is 
@@ -8,8 +10,7 @@ different, and each player is different. Machine learning can capture subtle pat
 formations, personnel, coaching styles, and game context that humans rarely recognize 
 consistently, and offers a supplement-not a replacement to traditional football intuition.
 This project aims to synthesize and amalgamate different features into a ML model and predict 
-the probability of a play being either a run or a pass. Teams can utilize this model for their 
-analytics and decision making purposes.
+the probability of a play being either a run or a pass. 
 
 ### Data
 The data was provided by the 2025 Big Data bowl competition. It consists of play and player-play 
@@ -91,7 +92,8 @@ within the context of the game which might not be apparent to the average observ
 where teams could look to capitalize on playcalling if they aren't already. The features selected 
 as the most important were:
 
-1. offenseFormation_WoE
+1. offenseFormation_WoE:
+
 Offensive formation (shotgun, empty, etc) is universally the strongest driver — but teams differ 
 a LOT. Every team has high importance for offenseFormation_WoE, but the spread is wide 
 (≈0.65 to 0.85). All models rely heavily on formation tendencies. Some teams’ formations are much more predictive of play type (e.g., TEN, LAR, CLE at the top). 
@@ -99,26 +101,30 @@ Others have less predictive formations (IND, WAS at the low end), indicating mor
 unpredictable formation usage. Teams with predictable formation tendencies give away play 
 type much more clearly.
 
-2. Down
+2. Down:
+   
 Down also matters consistently, but again varies by team. Most teams have down importance in 
 the 0.33–0.40 range, but a few spike (e.g., PIT, WAS). High-down-importance teams likely have predictable sequencing (e.g., certain teams pass 
 nearly always on 3rd and long). Down-and-distance behavior is much more informative for some 
 offenses than others.
 
-3. yardsToGo
+3. yardsToGo:
+   
 Distance to first down has moderate importance but is not equally predictive across teams. 
 Teams like TB, PHI, DEN show higher importance, while others cluster lower (MIN, NO, NE).
 Some offenses play very differently depending on yards-to-go (e.g., run-heavy on short yardage, 
 predictable long-yardage passing), while others have a more balanced approach resulting from 
 a good run game that weakens yards-to-go predictiveness.
 
-4. pff_passCoverage_WoE
+4. pff_passCoverage_WoE:
+   
 Defensive coverage (Cover 2, Cover 1, etc.) importance reveals which teams react more to 
 defensive looks. Teams like LV, MIN, CIN show high importance (≈0.17–0.20), while CAR, BAL, 
 CHI are lower (≈0.12–0.13). Certain offenses adjust playcalling dramatically based on the defensive shell, while others stick 
 to their game plan regardless of coverage look.
 
-5. receiverAlignment_WoE
+5. receiverAlignment_WoE:
+
 Receiver alignment (2x2, 2x1, etc.) importance shows which teams’ WR alignment gives away 
 intent. LAR, BAL, ARI show high predictive alignment importance, while teams like IND, SEA, NE 
 are lower. Some offenses have highly tell-tale WR pre-snap alignment (e.g., stacked sets before screens, 
